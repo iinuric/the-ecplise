@@ -7,8 +7,10 @@ hl.config({
         gaps_in = 5,
         gaps_out = 10,
         border_size = 2,
-        ["col.active_border"] = "0xffa3132b",
-        ["col.inactive_border"] = "0xff302027",
+        col = {
+            active_border = "rgba(a3132bff)",
+            inactive_border = "rgba(302027ff)",
+        },
         layout = "dwindle",
     },
     decoration = {
@@ -19,7 +21,7 @@ hl.config({
             enabled = true,
             range = 18,
             render_power = 3,
-            color = "0xee000000",
+            color = "rgba(000000ee)",
         },
         blur = {
             enabled = true,
@@ -28,14 +30,14 @@ hl.config({
             vibrancy = 0.12,
         },
     },
-    animations = {
-        enabled = true,
-    },
+    animations = { enabled = true },
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
     },
 })
 
--- Start Waybar once per session. Keep wallpaper handling in your own config.
-hl.exec_cmd("waybar")
+-- Start Waybar once when Hyprland starts.
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+end)
