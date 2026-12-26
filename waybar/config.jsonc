@@ -1,42 +1,34 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
+  "height": 40,
   "spacing": 8,
   "margin-top": 8,
   "margin-left": 10,
   "margin-right": 10,
   "reload_style_on_change": true,
 
-  "modules-left": [
-    "hyprland/workspaces",
-    "hyprland/window"
-  ],
-  "modules-center": [
-    "clock"
-  ],
-  "modules-right": [
-    "cpu",
-    "memory",
-    "network",
-    "pulseaudio",
-    "battery",
-    "tray"
-  ],
+  "modules-left": ["custom/sigil", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
+
+  "custom/sigil": {
+    "exec": "bash $HOME/.config/waybar/scripts/eclipse-orbit.sh",
+    "format": "{}",
+    "tooltip": false
+  },
 
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate",
     "sort-by-number": true,
     "all-outputs": false,
-    "persistent-workspaces": {
-      "*": 5
-    }
+    "persistent-workspaces": {"*": 5}
   },
 
   "hyprland/window": {
     "format": "{}",
-    "max-length": 42,
+    "max-length": 38,
     "separate-outputs": true
   },
 
@@ -46,17 +38,8 @@
     "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>"
   },
 
-  "cpu": {
-    "interval": 5,
-    "format": "  {usage}%",
-    "tooltip": true
-  },
-
-  "memory": {
-    "interval": 5,
-    "format": "󰍛  {percentage}%",
-    "tooltip": true
-  },
+  "cpu": {"interval": 5, "format": "  {usage}%", "tooltip": true},
+  "memory": {"interval": 5, "format": "󰍛  {percentage}%", "tooltip": true},
 
   "network": {
     "interval": 5,
@@ -70,18 +53,13 @@
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "󰝟  Muted",
-    "format-icons": {
-      "default": ["", "", ""]
-    },
+    "format-icons": {"default": ["", "", ""]},
     "on-click": "pavucontrol",
     "tooltip": true
   },
 
   "battery": {
-    "states": {
-      "warning": 30,
-      "critical": 15
-    },
+    "states": {"warning": 30, "critical": 15},
     "format": "{icon}  {capacity}%",
     "format-charging": "󰂄  {capacity}%",
     "format-plugged": "󰚥  {capacity}%",
@@ -89,8 +67,5 @@
     "tooltip": true
   },
 
-  "tray": {
-    "icon-size": 16,
-    "spacing": 8
-  }
+  "tray": {"icon-size": 16, "spacing": 8}
 }
