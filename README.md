@@ -6,6 +6,14 @@ A minimal crimson-and-black Hyprland rice inspired by dark fantasy aesthetics, b
 
 This is an unofficial fan-inspired configuration project. It is not affiliated with, endorsed by, or sponsored by the creators or rights holders of **Berserk**. All Berserk-related names and third-party artwork remain the property of their respective rights holders.
 
+## Project status and development
+
+THE ECLIPSE is an actively evolving personal project. Some features may be incomplete, behave inconsistently, or require additional setup depending on your system. You may encounter bugs, configuration issues, missing features, or other unexpected problems.
+
+I'm the project's author and I'm working to improve it, investigate reported issues, and fix problems as time allows. Please understand that fixes and updates may not arrive immediately. I'm currently a school student, and with my final examinations approaching, my studies have to come first. Development may therefore be slower or temporarily paused during busy academic periods.
+
+Thank you for your patience, understanding, and interest in the project. I appreciate it. Please feel free to report issues clearly and respectfully; I'll review them when I can. There is no promise that every issue can be fixed quickly, but I'll do my best to keep improving THE ECLIPSE.
+
 ## Design
 
 - Near-black surfaces with restrained crimson accents
