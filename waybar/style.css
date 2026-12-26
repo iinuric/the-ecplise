@@ -1,10 +1,10 @@
-/* THE ECLIPSE — blood-crimson animated Waybar */
+/* THE ECLIPSE — original crimson Waybar theme */
 * {
   border: none;
   border-radius: 0;
   min-height: 0;
   font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -16,26 +16,26 @@ window#waybar {
 .modules-left, .modules-center, .modules-right {
   background: rgba(20,18,22,0.96);
   border: 1px solid #302027;
-  border-radius: 11px;
-  padding: 0 8px;
-  margin: 4px 3px;
+  border-radius: 8px;
+  padding: 0 6px;
+  margin: 2px 2px;
 }
 
 #custom-sigil {
   color: #ff3658;
   font-family: "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
-  font-size: 20px;
-  padding: 0 10px 0 5px;
-  margin-right: 3px;
+  font-size: 16px;
+  padding: 0 7px 0 3px;
+  margin-right: 2px;
   border-right: 1px solid #54202d;
 }
 
 #workspaces button {
   color: #8b7d82;
   background: transparent;
-  border-radius: 7px;
-  padding: 0 10px;
-  margin: 4px 2px;
+  border-radius: 5px;
+  padding: 0 7px;
+  margin: 2px 1px;
   transition: background 180ms ease, color 180ms ease;
 }
 #workspaces button:hover { background: #2a171e; color: #fff; box-shadow: none; }
@@ -43,19 +43,19 @@ window#waybar {
 #workspaces button.urgent { color: #fff; background: #d12643; }
 
 #window { color: #bbaeb2; font-weight: 500; }
-#clock { color: #f0e8eb; border-left: 1px solid #6f1b2e; border-right: 1px solid #6f1b2e; padding: 0 16px; }
-#cpu, #memory { color: #c9aeb5; padding: 0 8px; }
-#network { color: #d8c4ca; padding: 0 8px; }
-#pulseaudio, #battery { color: #e8cbd2; padding: 0 8px; }
+#clock { color: #f0e8eb; border-left: 1px solid #6f1b2e; border-right: 1px solid #6f1b2e; padding: 0 10px; }
+#cpu, #memory { color: #c9aeb5; padding: 0 5px; }
+#network { color: #d8c4ca; padding: 0 5px; }
+#pulseaudio, #battery { color: #e8cbd2; padding: 0 5px; }
 #pulseaudio.muted { color: #8b7d82; }
 #battery.warning { color: #e0a34b; }
 #battery.critical { color: #ff526b; }
-#tray { padding: 0 8px; }
+#tray { padding: 0 5px; }
 
 tooltip {
   background: #141216;
   color: #e8e1e3;
   border: 1px solid #a3132b;
-  border-radius: 8px;
+  border-radius: 6px;
 }
-tooltip label { color: #e8e1e3; padding: 4px; }
+tooltip label { color: #e8e1e3; padding: 3px; }
