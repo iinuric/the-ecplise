@@ -8,9 +8,14 @@
   "margin-right": 6,
   "reload_style_on_change": true,
 
-  "modules-left": ["custom/sigil", "hyprland/workspaces", "hyprland/window"],
+  "modules-left": ["custom/identity", "custom/sigil", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
   "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
+
+  "custom/identity": {
+    "format": "iinuric",
+    "tooltip": false
+  },
 
   "custom/sigil": {
     "exec": "bash $HOME/.config/waybar/scripts/eclipse-orbit.sh",
