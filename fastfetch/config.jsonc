@@ -21,7 +21,7 @@
     "break",
     { "type": "wm", "key": "WM", "keyColor": "#ff6b80" },
     { "type": "terminal", "key": "TERM", "keyColor": "#ff6b80" },
-    { "type": "host", "key": "HOST", "keyColor": "#ff6b80" },
+    { "type": "host", "key": "HOST", "keyColor": "#ff6b80", "format": "iinubook" },
     "break",
     { "type": "cpu", "key": "CPU", "keyColor": "#ff3658" },
     { "type": "gpu", "key": "GPU", "keyColor": "#ff3658" },
