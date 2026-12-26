@@ -49,3 +49,11 @@ hl.config({
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
 end)
+
+-- Core keyboard shortcuts (Hyprland 0.57 Lua API).
+-- Super+Enter: terminal | Super+D: application launcher
+-- Super+Q: close focused window | Super+F: toggle fullscreen
+hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
+hl.bind("SUPER + D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind("SUPER + Q", hl.dsp.exec_cmd("hyprctl dispatch killactive"))
+hl.bind("SUPER + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen"))
