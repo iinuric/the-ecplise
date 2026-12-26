@@ -10,6 +10,7 @@ This is an unofficial fan-inspired configuration project. It is not affiliated w
 
 - Near-black surfaces with restrained crimson accents
 - Compact Waybar with Hyprland workspaces and system indicators
+- Original animated eclipse emblem in Waybar, with a calm idle pulse and faster activity pulse
 - Matching Kitty, Rofi and Hyprlock themes
 - Lua theme layer for Hyprland 0.57+
 
@@ -18,7 +19,7 @@ This is an unofficial fan-inspired configuration project. It is not affiliated w
 | Directory | Purpose |
 |---|---|
 | `hypr/` | Hyprland Lua theme layer |
-| `waybar/` | Status bar configuration and CSS |
+| `waybar/` | Status bar, CSS and animated emblem script |
 | `kitty/` | Terminal colors and settings |
 | `rofi/` | Application launcher theme |
 | `hyprlock/` | Lock screen theme |
@@ -28,9 +29,8 @@ This is an unofficial fan-inspired configuration project. It is not affiliated w
 
 - Hyprland 0.57 or newer (Lua configuration)
 - Waybar with the Hyprland workspace module
-- Kitty
-- Rofi
-- Hyprlock
+- Bash (for the animated Waybar emblem)
+- Kitty, Rofi and Hyprlock
 - JetBrainsMono Nerd Font for the intended icons and typography
 - `pavucontrol` for the Waybar audio click action (optional)
 
@@ -39,6 +39,7 @@ This is an unofficial fan-inspired configuration project. It is not affiliated w
 Back up your existing configuration before copying anything. These files are component configs, not a one-click installer.
 
 - Copy `waybar/config.jsonc` and `waybar/style.css` to `~/.config/waybar/`.
+- Copy `waybar/scripts/eclipse-orbit.sh` to `~/.config/waybar/scripts/eclipse-orbit.sh`.
 - Copy `kitty/kitty.conf` to `~/.config/kitty/kitty.conf`.
 - Copy `rofi/config.rasi` to `~/.config/rofi/config.rasi`.
 - Copy `hyprlock/hyprlock.conf` to `~/.config/hypr/hyprlock.conf`.
@@ -46,9 +47,13 @@ Back up your existing configuration before copying anything. These files are com
 
 The Hyprland theme layer starts Waybar. If your own config already starts Waybar, remove one of the duplicate startup entries.
 
+## Animated Waybar emblem
+
+The custom `custom/sigil` module runs the Bash script above. It cycles through original eclipse glyph frames and adjusts its pace based on overall CPU activity. The script uses only Bash, awk, `/proc/stat`, and `sleep`; it does not require a special icon font or an external animation service.
+
 ## Notes
 
-The configurations use standard app settings and a shared visual palette. Some fonts, icons, modules and optional click actions depend on what is installed on your system. Review paths and application names before applying. The Hyprlock file uses a solid background and does not require a wallpaper asset.
+Some fonts, icons, modules and optional click actions depend on what is installed on your system. Review paths and application names before applying. The Hyprlock file uses a solid background and does not require a wallpaper asset.
 
 ## Artwork and third-party assets
 
