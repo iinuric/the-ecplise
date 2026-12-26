@@ -1,145 +1,95 @@
+-- THE ECLIPSE — Hyprland Lua keybindings and startup
+-- Requires Hyprland 0.57+ with the Lua configuration API.
+-- Merge this file into your existing ~/.config/hypr/hyprland.lua.
+-- Do not replace your full monitor/theme configuration with this file.
 
--- ZEIBYTES-INSPIRED FULL KEYBIND SET
--- Adapted for this rice: Kitty, Wofi, Dolphin, and Brave.
--- Existing working Super+Enter / Super+D / Super+Q / Super+F are kept.
+local mainMod = "SUPER"
 
--- Apps
-hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"))
-hl.bind("SUPER + O", hl.dsp.exec_cmd("dolphin"))
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("wofi --show drun"))
-hl.bind("SUPER + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"))
+-- STARTUP: launch these directly from Hyprland, not from Kitty.
+-- Change wallpaperPath if your wallpaper is stored elsewhere.
+local wallpaperPath = os.getenv("HOME") .. "/Pictures/wallpaper/berserk.jpeg"
 
--- Window actions and layout
-hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprctl dispatch killactive"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("hyprctl dispatch exit"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("hyprctl dispatch togglefloating"))
-hl.bind("SUPER + P", hl.dsp.exec_cmd("hyprctl dispatch pseudo"))
-hl.bind("SUPER + J", hl.dsp.exec_cmd("hyprctl dispatch togglesplit"))
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("swaybg -i " .. wallpaperPath .. " -m fill")
+end)
 
--- Focus movement
-hl.bind("SUPER + LEFT", hl.dsp.exec_cmd("hyprctl dispatch movefocus l"))
-hl.bind("SUPER + RIGHT", hl.dsp.exec_cmd("hyprctl dispatch movefocus r"))
-hl.bind("SUPER + UP", hl.dsp.exec_cmd("hyprctl dispatch movefocus u"))
-hl.bind("SUPER + DOWN", hl.dsp.exec_cmd("hyprctl dispatch movefocus d"))
+-- APPLICATIONS
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"))
 
--- Workspaces 1-10
-hl.bind("SUPER + 1", hl.dsp.exec_cmd("hyprctl dispatch workspace 1"))
-hl.bind("SUPER + 2", hl.dsp.exec_cmd("hyprctl dispatch workspace 2"))
-hl.bind("SUPER + 3", hl.dsp.exec_cmd("hyprctl dispatch workspace 3"))
-hl.bind("SUPER + 4", hl.dsp.exec_cmd("hyprctl dispatch workspace 4"))
-hl.bind("SUPER + 5", hl.dsp.exec_cmd("hyprctl dispatch workspace 5"))
-hl.bind("SUPER + 6", hl.dsp.exec_cmd("hyprctl dispatch workspace 6"))
-hl.bind("SUPER + 7", hl.dsp.exec_cmd("hyprctl dispatch workspace 7"))
-hl.bind("SUPER + 8", hl.dsp.exec_cmd("hyprctl dispatch workspace 8"))
-hl.bind("SUPER + 9", hl.dsp.exec_cmd("hyprctl dispatch workspace 9"))
-hl.bind("SUPER + 0", hl.dsp.exec_cmd("hyprctl dispatch workspace 10"))
+-- WINDOW MANAGEMENT — use native Lua dispatchers, not shell strings
+-- such as "hyprctl dispatch killactive".
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
--- Move the focused window to workspaces 1-10
-hl.bind("SUPER + SHIFT + 1", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 1"))
-hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 2"))
-hl.bind("SUPER + SHIFT + 3", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 3"))
-hl.bind("SUPER + SHIFT + 4", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 4"))
-hl.bind("SUPER + SHIFT + 5", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 5"))
-hl.bind("SUPER + SHIFT + 6", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 6"))
-hl.bind("SUPER + SHIFT + 7", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 7"))
-hl.bind("SUPER + SHIFT + 8", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 8"))
-hl.bind("SUPER + SHIFT + 9", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 9"))
-hl.bind("SUPER + SHIFT + 0", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 10"))
+-- Exit the Hyprland session.
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch exit"))
 
--- Special workspace and workspace scrolling
-hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace magic"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace special:magic"))
-hl.bind("SUPER + mouse_down", hl.dsp.exec_cmd("hyprctl dispatch workspace e+1"))
-hl.bind("SUPER + mouse_up", hl.dsp.exec_cmd("hyprctl dispatch workspace e-1"))
+-- FOCUS WINDOWS
+hl.bind(mainMod .. " + LEFT", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + RIGHT", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + UP", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + DOWN", hl.dsp.focus({ direction = "down" }))
 
--- Mouse window movement / resizing
-hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+-- WORKSPACES 1–10
+for i = 1, 10 do
+    local key = tostring(i % 10)
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = i }))
+end
 
--- Laptop audio and brightness keys
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"))
+-- SPECIAL WORKSPACE
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + S",
+    hl.dsp.window.move({ workspace = "special:magic" }))
 
--- Media controls
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+-- WORKSPACE SCROLLING
+hl.bind(mainMod .. " + mouse_down",
+    hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up",
+    hl.dsp.focus({ workspace = "e-1" }))
 
--- ZEIBYTES-INSPIRED FULL KEYBIND SET
--- Adapted for this rice: Kitty, Wofi, Dolphin, and Brave.
--- Existing working Super+Enter / Super+D / Super+Q / Super+F are kept.
+-- MOUSE WINDOW MOVEMENT / RESIZING
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Apps
-hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"))
-hl.bind("SUPER + O", hl.dsp.exec_cmd("dolphin"))
-hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("wofi --show drun"))
-hl.bind("SUPER + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"))
+-- VOLUME
+hl.bind("XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+    { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+    { locked = true, repeating = true })
+hl.bind("XF86AudioMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    { locked = true })
+hl.bind("XF86AudioMicMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+    { locked = true })
 
--- Window actions and layout
-hl.bind("SUPER + C", hl.dsp.exec_cmd("hyprctl dispatch killactive"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("hyprctl dispatch exit"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("hyprctl dispatch togglefloating"))
-hl.bind("SUPER + P", hl.dsp.exec_cmd("hyprctl dispatch pseudo"))
-hl.bind("SUPER + J", hl.dsp.exec_cmd("hyprctl dispatch togglesplit"))
+-- BRIGHTNESS
+hl.bind("XF86MonBrightnessUp",
+    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),
+    { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",
+    hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),
+    { locked = true, repeating = true })
 
--- Focus movement
-hl.bind("SUPER + LEFT", hl.dsp.exec_cmd("hyprctl dispatch movefocus l"))
-hl.bind("SUPER + RIGHT", hl.dsp.exec_cmd("hyprctl dispatch movefocus r"))
-hl.bind("SUPER + UP", hl.dsp.exec_cmd("hyprctl dispatch movefocus u"))
-hl.bind("SUPER + DOWN", hl.dsp.exec_cmd("hyprctl dispatch movefocus d"))
+-- MEDIA CONTROLS
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
--- Workspaces 1-10
-hl.bind("SUPER + 1", hl.dsp.exec_cmd("hyprctl dispatch workspace 1"))
-hl.bind("SUPER + 2", hl.dsp.exec_cmd("hyprctl dispatch workspace 2"))
-hl.bind("SUPER + 3", hl.dsp.exec_cmd("hyprctl dispatch workspace 3"))
-hl.bind("SUPER + 4", hl.dsp.exec_cmd("hyprctl dispatch workspace 4"))
-hl.bind("SUPER + 5", hl.dsp.exec_cmd("hyprctl dispatch workspace 5"))
-hl.bind("SUPER + 6", hl.dsp.exec_cmd("hyprctl dispatch workspace 6"))
-hl.bind("SUPER + 7", hl.dsp.exec_cmd("hyprctl dispatch workspace 7"))
-hl.bind("SUPER + 8", hl.dsp.exec_cmd("hyprctl dispatch workspace 8"))
-hl.bind("SUPER + 9", hl.dsp.exec_cmd("hyprctl dispatch workspace 9"))
-hl.bind("SUPER + 0", hl.dsp.exec_cmd("hyprctl dispatch workspace 10"))
-
--- Move the focused window to workspaces 1-10
-hl.bind("SUPER + SHIFT + 1", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 1"))
-hl.bind("SUPER + SHIFT + 2", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 2"))
-hl.bind("SUPER + SHIFT + 3", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 3"))
-hl.bind("SUPER + SHIFT + 4", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 4"))
-hl.bind("SUPER + SHIFT + 5", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 5"))
-hl.bind("SUPER + SHIFT + 6", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 6"))
-hl.bind("SUPER + SHIFT + 7", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 7"))
-hl.bind("SUPER + SHIFT + 8", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 8"))
-hl.bind("SUPER + SHIFT + 9", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 9"))
-hl.bind("SUPER + SHIFT + 0", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace 10"))
-
--- Special workspace and workspace scrolling
-hl.bind("SUPER + S", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace magic"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprctl dispatch movetoworkspace special:magic"))
-hl.bind("SUPER + mouse_down", hl.dsp.exec_cmd("hyprctl dispatch workspace e+1"))
-hl.bind("SUPER + mouse_up", hl.dsp.exec_cmd("hyprctl dispatch workspace e-1"))
-
--- Mouse window movement / resizing
-hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Laptop audio and brightness keys
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"))
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"))
-
--- Media controls
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
-
--- Zei source config also mapped Super+quote to the browser.
-hl.bind("SUPER + quotedbl", hl.dsp.exec_cmd("flatpak run com.brave.Browser"))
+-- NOTE: no hl.rule({...}) block is used here. The earlier proposed rule
+-- syntax was unsupported by the installed Lua API and caused config errors.
+-- Kitty's tiled-window placement is not force-changed by this keybinding file.
