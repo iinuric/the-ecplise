@@ -2,8 +2,8 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- Do not replace a working full config with this theme-only file.
 
--- Laptop display: slightly smaller UI than the previous 1.5 scale.
--- Keep the preferred resolution/refresh rate and let Hyprland position it.
+-- ASUS laptop internal display. Change/remove this rule if using
+-- a different monitor or if you prefer a different scale.
 hl.monitor({
     output = "eDP-1",
     mode = "preferred",
@@ -13,9 +13,9 @@ hl.monitor({
 
 hl.config({
     general = {
-        gaps_in = 5,
-        gaps_out = 10,
-        border_size = 2,
+        gaps_in = 3,
+        gaps_out = 6,
+        border_size = 1,
         col = {
             active_border = "rgba(a3132bff)",
             inactive_border = "rgba(302027ff)",
@@ -23,18 +23,18 @@ hl.config({
         layout = "dwindle",
     },
     decoration = {
-        rounding = 10,
+        rounding = 6,
         active_opacity = 1.0,
         inactive_opacity = 0.96,
         shadow = {
             enabled = true,
-            range = 18,
+            range = 12,
             render_power = 3,
             color = "rgba(000000ee)",
         },
         blur = {
             enabled = true,
-            size = 5,
+            size = 4,
             passes = 2,
             vibrancy = 0.12,
         },
