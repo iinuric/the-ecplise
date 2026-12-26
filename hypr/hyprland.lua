@@ -2,6 +2,15 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- Do not replace a working full config with this theme-only file.
 
+-- Laptop display: slightly smaller UI than the previous 1.5 scale.
+-- Keep the preferred resolution/refresh rate and let Hyprland position it.
+hl.monitor({
+    output = "eDP-1",
+    mode = "preferred",
+    position = "auto",
+    scale = 1.25,
+})
+
 hl.config({
     general = {
         gaps_in = 5,
