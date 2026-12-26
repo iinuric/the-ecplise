@@ -2,13 +2,13 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- Do not replace a working full config with this theme-only file.
 
--- ASUS laptop internal display. Change/remove this rule if using
--- a different monitor or if you prefer a different scale.
+-- Match Zei's monitor scaling approach: let Hyprland choose scale from
+-- the display's pixel density instead of forcing 1.25.
 hl.monitor({
     output = "eDP-1",
     mode = "preferred",
     position = "auto",
-    scale = 1.25,
+    scale = "auto",
 })
 
 hl.config({
