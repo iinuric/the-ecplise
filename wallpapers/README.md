@@ -1,15 +1,16 @@
 # Wallpapers
 
-## The Eclipse
+## The Eclipse — Griffith Berserk Rebirth
 
-The selected wallpaper is a user-provided image depicting a kneeling figure beneath a crimson solar eclipse.
+Selected wallpaper: a kneeling figure beneath a crimson solar eclipse.
 
-- Intended filename: `eclipse.jpg`
-- Resolution: 2048 × 1280
-- Visual direction: dark, cinematic, crimson eclipse.
-- Original artist: **unverified**
-- Original source: **not provided**
+- Local reference filename: `eclipse.jpg`
+- User-provided copy: 2048 × 1280
+- Source page: [Griffith Berserk Rebirth — Wallpapers Den](https://wallpapersden.com/griffith-berserk-rebirth-wallpaper/3840x2400/)
+- Wallpaper page publication date: May 28, 2021
+- Original resolution listed by the page: 3840 × 2160
+- Creator credit on source page: **“Add Author” (no creator identified)**
 
-**Attribution note:** The original creator must be identified and credited with a source link before this artwork is redistributed. Do not attribute it to a guessed account.
+**Attribution:** Wallpapers Den is credited as the source page. The page does not identify the original artist, so no individual artist credit can be verified. A source link is not a reuse licence; keep the image out of this public repository unless its licence or the creator's permission allows redistribution.
 
-The image is not included in this commit yet; this file records the selected wallpaper and its pending attribution.
+The image itself has not been committed. This README records the selected wallpaper and its source.
