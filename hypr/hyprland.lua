@@ -7,8 +7,8 @@ hl.config({
         gaps_in = 5,
         gaps_out = 10,
         border_size = 2,
-        "col.active_border" = "0xffa3132b",
-        "col.inactive_border" = "0xff302027",
+        ["col.active_border"] = "0xffa3132b",
+        ["col.inactive_border"] = "0xff302027",
         layout = "dwindle",
     },
     decoration = {
