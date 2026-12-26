@@ -13,7 +13,9 @@
   "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "tray"],
 
   "custom/identity": {
-    "format": "iinuric",
+    "exec": "echo iinuric",
+    "interval": "once",
+    "format": "{}",
     "tooltip": false
   },
 
