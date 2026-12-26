@@ -2,13 +2,12 @@
 -- Merge this into your existing ~/.config/hypr/hyprland.lua.
 -- Do not replace a working full config with this theme-only file.
 
--- Match Zei's monitor scaling approach: let Hyprland choose scale from
--- the display's pixel density instead of forcing 1.25.
+-- Fixed 1.0 scaling, tested on the 1920x1080 eDP-1 display.
 hl.monitor({
     output = "eDP-1",
     mode = "preferred",
     position = "auto",
-    scale = "auto",
+    scale = 1,
 })
 
 hl.config({
