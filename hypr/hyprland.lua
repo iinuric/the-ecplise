@@ -1,1 +1,41 @@
-Add Hyprland Lua theme
+-- THE ECLIPSE — Hyprland 0.57+ Lua theme layer
+-- Merge this into your existing ~/.config/hypr/hyprland.lua.
+-- Do not replace a working full config with this theme-only file.
+
+hl.config({
+    general = {
+        gaps_in = 5,
+        gaps_out = 10,
+        border_size = 2,
+        "col.active_border" = "0xffa3132b",
+        "col.inactive_border" = "0xff302027",
+        layout = "dwindle",
+    },
+    decoration = {
+        rounding = 10,
+        active_opacity = 1.0,
+        inactive_opacity = 0.96,
+        shadow = {
+            enabled = true,
+            range = 18,
+            render_power = 3,
+            color = "0xee000000",
+        },
+        blur = {
+            enabled = true,
+            size = 5,
+            passes = 2,
+            vibrancy = 0.12,
+        },
+    },
+    animations = {
+        enabled = true,
+    },
+    misc = {
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+    },
+})
+
+-- Start Waybar once per session. Keep wallpaper handling in your own config.
+hl.exec_cmd("waybar")
