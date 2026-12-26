@@ -21,6 +21,14 @@ window#waybar {
   margin: 2px 2px;
 }
 
+#custom-identity {
+  color: #ff3658;
+  font-weight: 700;
+  padding: 0 8px 0 4px;
+  margin-right: 2px;
+  border-right: 1px solid #54202d;
+}
+
 #custom-sigil {
   color: #ff3658;
   font-family: "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
