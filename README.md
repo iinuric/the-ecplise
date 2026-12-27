@@ -1,14 +1,12 @@
 # THE ECLIPSE
 
-## Hyprland compatibility
-
-This rice targets **Hyprland 0.57.2** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.2.
-
 A minimal crimson-and-black Hyprland rice inspired by dark fantasy aesthetics, by [@iinuric](https://github.com/iinuric).
 
 > Crimson in the dark. Quiet, sharp, deliberate.
 
 This is an unofficial fan-inspired configuration project. It is not affiliated with, endorsed by, or sponsored by the creators or rights holders of **Berserk**. All Berserk-related names and third-party artwork remain the property of their respective rights holders.
+
+For **Arch Linux** and **Hyprland 0.57.2** (Lua configuration).
 
 ## Project status and development
 
@@ -18,124 +16,99 @@ I'm the project's author and I'm working to improve it, investigate reported iss
 
 Thank you for your patience, understanding, and interest in the project. I appreciate it. Please feel free to report issues clearly and respectfully; I'll review them when I can. There is no promise that every issue can be fixed quickly, but I'll do my best to keep improving THE ECLIPSE.
 
-## Design
+## Install
 
-- Near-black surfaces with restrained crimson accents
-- Compact Waybar with Hyprland workspaces and system indicators
-- Original animated eclipse emblem in Waybar, with a calm idle pulse and faster activity pulse
-- Matching Kitty, Rofi and Hyprlock themes
-- Fuzzel launcher configuration as an alternative to Rofi
-- Crimson Cava terminal audio visualizer
-- Dark GTK 3/4 preferences and Fish shell colors
-- Lua theme layer for Hyprland 0.57+
+```bash
+git clone https://github.com/iinuric/the-ecplise && cd the-ecplise
+./install.sh --dry-run     # see exactly what would change
+./install.sh
+```
 
-## Components
+The installer checks for Arch, installs only missing packages, asks before writing, and backs up every file it replaces to `~/.local/state/the-eclipse/backup/`.
 
-| Directory | Purpose |
+**It replaces `~/.config/hypr/hyprland.lua`.** Your old one is backed up. Move personal settings (keyboard layout, extra autostarts, other binds) into `~/.config/hypr/user.lua`, which the installer never touches.
+
+```bash
+./install.sh --components waybar,rofi,kitty   # selected parts only
+./install.sh --no-packages                    # copy files only
+./uninstall.sh                                # restore what was there before
+```
+
+Components: `hypr waybar kitty rofi hyprlock fastfetch cava fish gtk dunst wallpapers`. Uninstall leaves any file you have edited since installing, and does not remove packages.
+
+After installing: log out and back in, run `hyprctl configerrors`, and, if you want Fish as your login shell, `chsh -s /usr/bin/fish`.
+
+## Dependencies
+
+| Component | Arch packages |
 |---|---|
-| `hypr/` | Hyprland Lua theme layer and separate `keybindings.lua` module |
-| `waybar/` | Status bar, CSS and animated emblem script |
-| `kitty/` | Terminal colors and settings |
-| `rofi/` | Existing application launcher theme |
-| `fuzzel/` | Alternative Wayland application launcher |
-| `cava/` | Crimson terminal audio visualizer |
-| `gtk-3.0/`, `gtk-4.0/` | GTK appearance preferences |
-| `fish/` | Fish shell colors and PATH setup |
-| `hyprlock/` | Lock screen theme |
-| `colors/` | Palette reference |
+| hypr | hyprland swaybg grim slurp wl-clipboard brightnessctl playerctl wireplumber libnotify adwaita-cursors xdg-desktop-portal-hyprland |
+| waybar (0.16.0 or newer) | waybar ttf-jetbrains-mono-nerd ttf-dejavu pipewire-pulse |
+| kitty | kitty ttf-jetbrains-mono-nerd |
+| rofi | rofi adwaita-icon-theme ttf-jetbrains-mono-nerd |
+| hyprlock | hyprlock ttf-jetbrains-mono-nerd |
+| fastfetch / cava / fish | fastfetch / cava pipewire-pulse / fish |
+| gtk | gtk3 gtk4 gnome-themes-extra adwaita-icon-theme adwaita-cursors ttf-jetbrains-mono |
+| dunst | dunst libnotify |
 
-## Requirements
+Optional: `dolphin` (Super+E), Brave from Flatpak (Super+B), `pavucontrol` (click the volume module). Only one notification daemon can run, so disable any other before using Dunst.
 
-- Hyprland 0.57 or newer (Lua configuration)
-- Waybar with the Hyprland workspace module
-- `swaybg` for wallpaper startup
-- Bash (for the animated Waybar emblem)
-- Kitty, Fish, Dolphin, Rofi, Fuzzel and Hyprlock
-- Cava, GTK 3 and GTK 4
-- `wpctl` (WirePlumber), `brightnessctl` and `playerctl` for the optional media keys
-- JetBrainsMono Nerd Font for the intended icons and typography
-- `pavucontrol` for the Waybar audio click action (optional)
-
-## Installation
-
-Back up your existing configuration before copying anything. These files are component configs, not a one-click installer.
-
-Install the additional packages:
-
-```bash
-sudo pacman -S cava gtk3 gtk4 fish fuzzel
-```
-
-Copy the additional configurations:
-
-```bash
-mkdir -p ~/.config/{cava,fish,fuzzel,gtk-3.0,gtk-4.0}
-cp cava/config ~/.config/cava/config
-cp fish/config.fish ~/.config/fish/config.fish
-cp fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
-cp gtk-3.0/settings.ini ~/.config/gtk-3.0/settings.ini
-cp gtk-4.0/settings.ini ~/.config/gtk-4.0/settings.ini
-```
-
-The Fish file provides Eclipse colors and a user-local PATH entry. Merge it with any personal functions and settings instead of overwriting an existing personal config blindly. Cava uses PulseAudio-compatible input and ncurses terminal output. Rofi and Fuzzel are separate launcher choices; the existing Rofi setup remains available.
-
-- Copy `waybar/config.jsonc` and `waybar/style.css` to `~/.config/waybar/`.
-- Copy `waybar/scripts/eclipse-orbit.sh` to `~/.config/waybar/scripts/eclipse-orbit.sh`.
-- Copy `kitty/kitty.conf` to `~/.config/kitty/kitty.conf`.
-- Copy `rofi/config.rasi` to `~/.config/rofi/config.rasi`.
-- Copy `hyprlock/hyprlock.conf` to `~/.config/hypr/hyprlock.conf`.
-- Copy `hypr/keybindings.lua` to `~/.config/hypr/keybindings.lua`.
-- Merge the theme and startup section of `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`. Its final `require("keybindings")` line loads the separate keybinding module. Do not replace a working full Hyprland config with this theme layer alone, and remove or disable old duplicate keybindings.
-
-The Hyprland Lua file starts Waybar and swaybg from the Hyprland session-start hook, rather than from a terminal. By default, the wallpaper path is:
-
-```text
-~/Pictures/wallpaper/berserk.jpeg
-```
-
-Change `wallpaperPath` near the top of `hypr/hyprland.lua` to the location of your own image. If your main Hyprland config already starts Waybar or swaybg, remove one of the duplicate startup entries.
-
-## Keybindings
+## Keys
 
 | Shortcut | Action |
 |---|---|
-| Super + Enter | Kitty |
-| Super + D | Fuzzel app launcher |
-| Super + E | Dolphin |
-| Super + B | Brave |
-| Super + Q | Close focused window |
-| Super + V | Toggle floating |
-| Super + P | Pseudo-tile |
-| Super + J | Toggle split |
-| Super + Arrow keys | Change focused window |
-| Super + 1–0 | Switch workspaces 1–10 |
-| Super + Shift + 1–0 | Move window to workspaces 1–10 |
-| Super + S | Toggle special workspace |
-| Super + Shift + S | Move window to special workspace |
-| Super + L | Lock screen |
-| Super + M | Exit Hyprland |
+| Super + Enter / D | Kitty / Rofi |
+| Super + E / B | Dolphin / Brave |
+| Super + Q | Close window |
+| Super + F / V / P / J | Fullscreen / float / pseudo / toggle split |
+| Super + arrows | Focus |
+| Super + Shift + arrows | Move window |
+| Super + Ctrl + arrows | Resize window |
+| Super + 1-0 | Workspace 1-10 (add Shift to move the window) |
+| Super + S | Special workspace (add Shift to send) |
+| Super + L | Lock |
+| Super + Escape, or click the Waybar eclipse | Power menu |
+| Super + M | Exit Hyprland immediately |
+| Print / Shift + Print | Screenshot region / screen |
 
-Laptop volume, microphone mute, brightness, media, screenshot, and mouse-drag/resize bindings are also included. Optional actions require their corresponding utilities.
+Volume, microphone, brightness and media keys work, as do Super + drag to move or resize.
 
-## Lua API and troubleshooting notes
+## Colours
 
-- Window actions use the native Lua dispatchers, such as `hl.dsp.window.close()`, `hl.dsp.window.float({ action = "toggle" })`, and `hl.dsp.focus({ direction = "left" })`.
-- Do not replace these with shell strings such as `hyprctl dispatch killactive` passed to the Lua dispatcher API. That form caused dispatcher errors in the tested Hyprland Lua setup.
-- The previously suggested `hl.rule({...})` example is intentionally not included; it was not supported by the tested installation and caused configuration errors.
-- Kitty is left as a normal tiled terminal. Its overlap/placement behaviour still needs to be diagnosed on the target setup; this config does not claim to solve that issue.
-- Validate changes with `hyprctl reload` and `hyprctl configerrors`.
+`colors/palette.conf` is the only place colours are defined. After editing it, run `scripts/gen-colors.sh` and reinstall. CAVA, Dunst and Fastfetch are rendered from their `*.in` files, so edit those, not the output.
 
-## Animated Waybar emblem
+## Wallpapers
 
-The custom `custom/sigil` module runs the Bash script above. It cycles through original eclipse glyph frames and adjusts its pace based on overall CPU activity. The script uses only Bash, awk, `/proc/stat`, and `sleep`; it does not require a special icon font or an external animation service.
+`black-sun`, `black-forest` and `long-night` are original images made by `scripts/make-wallpapers.py`. No Berserk artwork is included. If `~/Pictures/wallpaper/berserk.jpeg` exists, the desktop uses it instead; the lock screen uses `black-sun` unless you change `hyprlock.conf`.
 
-## Notes
+## Machine-specific settings
 
-Some fonts, icons, modules and optional click actions depend on what is installed on your system. Review paths and application names before applying. GTK settings apply to GTK applications that respect them; libadwaita applications may require separate appearance controls. The Hyprlock file uses a solid background and does not require a wallpaper asset.
+- The monitor rule targets `eDP-1` at 1920x1080@144. Check the name with `hyprctl monitors`.
+- The temperature module reads the AMD k10temp sensor at PCI `0000:00:18.3`. Change `hwmon-path-abs` on other hardware.
+
+## Testing
+
+`tests/check.sh` checks syntax, generated colours and an install/uninstall round trip.
+
+| Part | How far it has been tested (Ubuntu 24.04 container, not Arch) |
+|---|---|
+| Installer, uninstaller | Run in a throwaway HOME with `--no-packages`. The pacman step is **untested**. |
+| Power menu | Every branch run with stubbed system commands |
+| Kitty, Fish, Fastfetch, Dunst | Run and screenshotted (older versions than Arch ships, except Fastfetch) |
+| Rofi | Rendered with 1.7.5; Arch ships 2.x |
+| Waybar | Layout run with 0.9.24 using Sway modules. Hyprland modules and temperature are **untested**. |
+| Hyprland | Lua run against a mock; option names checked against the 0.57.2 source. **Not run in Hyprland.** |
+| Hyprlock | Option names checked against the 0.9.8 source. **Not run.** |
+| CAVA, GTK | CAVA 0.7.4 starts; GTK CSS parses. Appearance **not checked**. |
+| Screenshot script | Syntax and shellcheck only |
+
+## Layout note
+
+There is no `hyprland.conf`: this rice uses Hyprland's Lua configuration only.
 
 ## Artwork and third-party assets
 
-No third-party wallpaper artwork, screenshots, logos, fonts, icons, or other copyrighted assets are included in this repository. Add third-party assets only when the licence or rights holder's permission allows public redistribution, and retain any required notices and attribution.
+The wallpapers here are original. No third-party wallpaper artwork, screenshots, logos, fonts, icons, or other copyrighted assets are included in this repository. Add third-party assets only when the licence or rights holder's permission allows public redistribution, and retain any required notices and attribution.
 
 ## License
 
