@@ -1,5 +1,9 @@
 # THE ECLIPSE
 
+## Hyprland compatibility
+
+This rice targets **Hyprland 0.57.0** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.0.
+
 A minimal crimson-and-black Hyprland rice inspired by dark fantasy aesthetics, by [@iinuric](https://github.com/iinuric).
 
 > Crimson in the dark. Quiet, sharp, deliberate.
