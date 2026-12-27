@@ -1,14 +1,55 @@
-# THE ECLIPSE Fish shell configuration
+# THE ECLIPSE — Fish. Installed as ~/.config/fish/conf.d/the-eclipse.fish
+# so your own config.fish is left alone.
+fish_add_path -g ~/.local/bin
+
+status is-interactive; or return
+
 set -g fish_greeting
-set -g fish_color_normal d6c4c5
-set -g fish_color_command d05b62
-set -g fish_color_keyword e07a80
-set -g fish_color_quote c28b8e
-set -g fish_color_redirection d05b62
-set -g fish_color_end a83240
-set -g fish_color_error ff7777
-set -g fish_color_param d6c4c5
-set -g fish_color_comment 80676a
-set -g fish_color_selection --background=451c23
-set -g fish_color_search_match --background=641f2a
-fish_add_path ~/.local/bin
+
+function fish_prompt
+    set -l last $status
+    set_color $__eclipse_accent
+    echo -n (prompt_pwd)
+    set_color $__eclipse_muted
+    echo -n (fish_git_prompt ' %s')
+    if test $last -ne 0
+        set_color $__eclipse_accent
+        echo -n " ✗ $last"
+    end
+    set_color $__eclipse_accent
+    echo -n ' ❯ '
+    set_color normal
+end
+
+function fish_right_prompt
+    if test "$CMD_DURATION" -gt 3000
+        set_color $__eclipse_muted
+        echo -n (math -s1 $CMD_DURATION / 1000)s
+        set_color normal
+    end
+end
+
+# SYSTEM
+function update --description 'Full system upgrade'
+    sudo pacman -Syu
+end
+function orphans --description 'List packages nothing depends on'
+    pacman -Qtdq
+end
+
+# NAVIGATION AND FILES
+abbr -a .. 'cd ..'
+abbr -a ... 'cd ../..'
+function mkcd --description 'Make a directory and enter it'
+    mkdir -p -- $argv[1]; and cd -- $argv[1]
+end
+function ll --description 'Long listing'
+    ls -lh --group-directories-first --color=auto $argv
+end
+function la --description 'Long listing with hidden files'
+    ls -lAh --group-directories-first --color=auto $argv
+end
+
+function ff --description 'System information'
+    fastfetch $argv
+end

@@ -1,0 +1,24 @@
+/* THE ECLIPSE — GTK 4 and libadwaita */
+@import "colors.css";
+
+@define-color accent_color @crimson;
+@define-color accent_bg_color @blood;
+@define-color accent_fg_color @ash;
+@define-color window_bg_color @obsidian;
+@define-color window_fg_color @ash;
+@define-color view_bg_color @black;
+@define-color view_fg_color @ash;
+@define-color headerbar_bg_color @charcoal;
+@define-color headerbar_fg_color @ash;
+@define-color sidebar_bg_color @obsidian;
+@define-color sidebar_fg_color @ash;
+@define-color card_bg_color @charcoal;
+@define-color card_fg_color @ash;
+@define-color dialog_bg_color @charcoal;
+@define-color dialog_fg_color @ash;
+@define-color popover_bg_color @charcoal;
+@define-color popover_fg_color @ash;
+
+/* Plain GTK 4 applications do not read the named colours above. */
+window.background { background-color: @obsidian; color: @ash; }
+selection { background-color: @blood; color: @ash; }

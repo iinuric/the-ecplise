@@ -1,0 +1,24 @@
+/* THE ECLIPSE — GTK 3 */
+@import "colors.css";
+
+@define-color theme_bg_color @obsidian;
+@define-color theme_fg_color @ash;
+@define-color theme_base_color @black;
+@define-color theme_text_color @ash;
+@define-color theme_selected_bg_color @blood;
+@define-color theme_selected_fg_color @ash;
+@define-color borders @charcoal;
+
+window, dialog, .background { background-color: @obsidian; color: @ash; }
+.view, iconview, textview text, treeview.view, list { background-color: @black; color: @ash; }
+headerbar, .titlebar, menubar, toolbar { background-image: none; background-color: @charcoal; color: @ash; border-color: @charcoal; }
+menu, .menu, popover, popover.background { background-color: @charcoal; color: @ash; }
+menuitem:hover, row:hover { background-color: @crimson_dark; }
+button { background-image: none; background-color: @charcoal; color: @ash; border-color: @charcoal; box-shadow: none; }
+button:hover { background-color: @crimson_dark; }
+button:checked, button:active, button.suggested-action { background-image: none; background-color: @blood; color: @ash; }
+entry { background-image: none; background-color: @black; color: @ash; border-color: @charcoal; }
+entry:focus { border-color: @blood; box-shadow: none; }
+*:selected, selection, row:selected { background-color: @blood; color: @ash; }
+switch:checked, check:checked, radio:checked, progressbar progress, scale highlight { background-image: none; background-color: @blood; border-color: @blood; }
+link, *:link { color: @crimson; }

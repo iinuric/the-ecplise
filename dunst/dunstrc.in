@@ -1,0 +1,39 @@
+# THE ECLIPSE — Dunst (edit dunstrc.in, then scripts/gen-colors.sh)
+[global]
+    follow = mouse
+    width = 320
+    height = 120
+    origin = top-right
+    offset = 10x44
+    notification_limit = 4
+    frame_width = 1
+    frame_color = "#@@crimson_dark@@"
+    separator_color = frame
+    gap_size = 6
+    corner_radius = 6
+    padding = 10
+    horizontal_padding = 14
+    font = JetBrainsMono Nerd Font 10
+    format = "<b>%s</b>\n%b"
+    markup = full
+    icon_theme = Adwaita
+    enable_recursive_icon_lookup = true
+    max_icon_size = 32
+    progress_bar_height = 6
+    highlight = "#@@blood@@"
+
+[urgency_low]
+    background = "#@@obsidian@@"
+    foreground = "#@@muted@@"
+    timeout = 4
+
+[urgency_normal]
+    background = "#@@obsidian@@"
+    foreground = "#@@ash@@"
+    timeout = 6
+
+[urgency_critical]
+    background = "#@@black@@"
+    foreground = "#@@ash@@"
+    frame_color = "#@@crimson@@"
+    timeout = 0
