@@ -2,7 +2,7 @@
 
 ## Hyprland compatibility
 
-This rice targets **Hyprland 0.57.0** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.0.
+This rice targets **Hyprland 0.57.2** and uses its Lua configuration API. Use `hypr/hyprland.lua` as the Hyprland configuration source; the legacy `hyprland.conf` format is not used by Hyprland 0.57.2.
 
 A minimal crimson-and-black Hyprland rice inspired by dark fantasy aesthetics, by [@iinuric](https://github.com/iinuric).
 
@@ -113,7 +113,7 @@ Change `wallpaperPath` near the top of `hypr/hyprland.lua` to the location of yo
 | Super + Shift + S | Move window to special workspace |
 | Super + M | Exit Hyprland |
 
-Laptop volume, microphone mute, brightness and media keys are also mapped when their corresponding utilities are installed.
+Laptop volume, microphone mute, brightness and media keys are also mapped when their corresponding utilities are installed. Super + L locks the screen, and Super + Tab focuses the next window.
 
 ## Lua API and troubleshooting notes
 
