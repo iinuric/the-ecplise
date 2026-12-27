@@ -33,7 +33,7 @@ Thank you for your patience, understanding, and interest in the project. I appre
 
 | Directory | Purpose |
 |---|---|
-| `hypr/` | Hyprland Lua theme layer and keybindings |
+| `hypr/` | Hyprland Lua theme layer and separate `keybindings.lua` module |
 | `waybar/` | Status bar, CSS and animated emblem script |
 | `kitty/` | Terminal colors and settings |
 | `rofi/` | Existing application launcher theme |
@@ -84,7 +84,8 @@ The Fish file provides Eclipse colors and a user-local PATH entry. Merge it with
 - Copy `kitty/kitty.conf` to `~/.config/kitty/kitty.conf`.
 - Copy `rofi/config.rasi` to `~/.config/rofi/config.rasi`.
 - Copy `hyprlock/hyprlock.conf` to `~/.config/hypr/hyprlock.conf`.
-- Merge the contents of `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`. Do not replace a working full Hyprland config with this theme layer alone.
+- Copy `hypr/keybindings.lua` to `~/.config/hypr/keybindings.lua`.
+- Merge the theme and startup section of `hypr/hyprland.lua` into your existing `~/.config/hypr/hyprland.lua`. Its final `require("keybindings")` line loads the separate keybinding module. Do not replace a working full Hyprland config with this theme layer alone, and remove or disable old duplicate keybindings.
 
 The Hyprland Lua file starts Waybar and swaybg from the Hyprland session-start hook, rather than from a terminal. By default, the wallpaper path is:
 
@@ -99,10 +100,10 @@ Change `wallpaperPath` near the top of `hypr/hyprland.lua` to the location of yo
 | Shortcut | Action |
 |---|---|
 | Super + Enter | Kitty |
-| Super + D / Space | Wofi app launcher |
-| Super + E / O | Dolphin |
+| Super + D | Fuzzel app launcher |
+| Super + E | Dolphin |
 | Super + B | Brave |
-| Super + Q / C | Close focused window |
+| Super + Q | Close focused window |
 | Super + V | Toggle floating |
 | Super + P | Pseudo-tile |
 | Super + J | Toggle split |
@@ -111,9 +112,10 @@ Change `wallpaperPath` near the top of `hypr/hyprland.lua` to the location of yo
 | Super + Shift + 1–0 | Move window to workspaces 1–10 |
 | Super + S | Toggle special workspace |
 | Super + Shift + S | Move window to special workspace |
+| Super + L | Lock screen |
 | Super + M | Exit Hyprland |
 
-Laptop volume, microphone mute, brightness and media keys are also mapped when their corresponding utilities are installed. Super + L locks the screen, and Super + Tab focuses the next window.
+Laptop volume, microphone mute, brightness, media, screenshot, and mouse-drag/resize bindings are also included. Optional actions require their corresponding utilities.
 
 ## Lua API and troubleshooting notes
 
