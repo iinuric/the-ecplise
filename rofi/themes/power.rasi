@@ -1,0 +1,7 @@
+/* THE ECLIPSE — power menu */
+@import "~/.config/rofi/themes/eclipse.rasi"
+
+window { width: 240px; }
+listview { lines: 5; }
+entry { placeholder: ""; }
+element-icon { enabled: false; }

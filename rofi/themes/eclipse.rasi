@@ -1,0 +1,51 @@
+/* THE ECLIPSE — launcher theme */
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 10";
+    background-color: transparent;
+    text-color: @ash;
+}
+
+window {
+    width: 440px;
+    background-color: @obsidian;
+    border: 1px;
+    border-color: @crimson-dark;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+mainbox { children: [ inputbar, listview ]; spacing: 12px; }
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 14px;
+    padding: 4px 4px 10px 4px;
+    border: 0 0 1px 0;
+    border-color: @crimson-dark;
+}
+
+prompt { text-color: @crimson; }
+entry { placeholder: "search"; placeholder-color: @muted; }
+
+listview { lines: 7; columns: 1; fixed-height: true; spacing: 2px; scrollbar: false; }
+
+element {
+    padding: 7px 10px;
+    spacing: 12px;
+    border: 0 0 0 2px;
+    border-color: transparent;
+}
+element normal.normal, element alternate.normal { background-color: transparent; text-color: @ash; }
+element normal.active, element alternate.active { background-color: transparent; text-color: @crimson; }
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: @crimson; }
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @crimson-dark;
+    text-color: @ash;
+    border-color: @crimson;
+}
+element-text { text-color: inherit; vertical-align: 0.5; }
+element-icon { size: 20px; }
+message { padding: 6px; }
+textbox { text-color: @muted; }

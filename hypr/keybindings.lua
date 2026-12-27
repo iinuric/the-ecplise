@@ -1,12 +1,14 @@
 -- Hyprland 0.57.2 keybindings
--- Save as ~/.config/hypr/keybindings.lua
--- Load from hyprland.lua with: require("keybindings")
+-- Loaded by hyprland.lua with require("keybindings")
 
 local mainMod = "SUPER"
+local home = os.getenv("HOME")
+local shot = home .. "/.config/hypr/scripts/screenshot.sh"
+local power = home .. "/.config/rofi/scripts/powermenu.sh"
 
 -- APPLICATIONS
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"), { description = "Open terminal" })
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("fuzzel"), { description = "Open application launcher" })
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"), { description = "Open application launcher" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"), { description = "Open file manager" })
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"), { description = "Open Brave browser" })
 
@@ -17,13 +19,22 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { descrip
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Toggle pseudo tiling" })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Toggle split" })
 hl.bind(mainMod .. " + M", hl.dsp.exit(), { description = "Exit Hyprland" })
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"), { description = "Lock screen" })
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(power), { description = "Power menu" })
 
 -- FOCUS
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }), { description = "Focus left" })
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }), { description = "Focus right" })
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }), { description = "Focus up" })
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }), { description = "Focus down" })
+
+-- MOVE AND RESIZE
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+    hl.bind(mainMod .. " + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }), { description = "Move window " .. dir })
+end
+for key, delta in pairs({ left = { -40, 0 }, right = { 40, 0 }, up = { 0, -40 }, down = { 0, 40 } }) do
+    hl.bind(mainMod .. " + CTRL + " .. key, hl.dsp.window.resize({ x = delta[1], y = delta[2], relative = true }), { repeating = true })
+end
 
 -- WORKSPACES 1-10
 for i = 1, 10 do
@@ -62,7 +73,7 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
--- SCREENSHOT (requires grim, slurp, and wl-clipboard)
-hl.bind("Print", hl.dsp.exec_cmd("sh -c 'grim -g \"$(slurp)\" - | wl-copy'"), {
-    description = "Select an area and copy screenshot"
-})
+-- SCREENSHOTS (saved to ~/Pictures/Screenshots and copied)
+hl.bind("Print", hl.dsp.exec_cmd(shot .. " area"), { description = "Screenshot a region" })
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd(shot .. " screen"), { description = "Screenshot the screen" })
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(shot .. " area"), { description = "Screenshot a region" })
