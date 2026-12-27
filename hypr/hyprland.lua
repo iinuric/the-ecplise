@@ -5,6 +5,14 @@
 
 local mainMod = "SUPER"
 
+-- Fixed 1.0 scaling on every monitor.
+hl.monitor({
+    output = "",
+    mode = "preferred",
+    position = "auto",
+    scale = 1,
+})
+
 -- STARTUP: launch these directly from Hyprland, not from Kitty.
 -- Change wallpaperPath if your wallpaper is stored elsewhere.
 local wallpaperPath = os.getenv("HOME") .. "/Pictures/wallpaper/berserk.jpeg"
