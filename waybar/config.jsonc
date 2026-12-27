@@ -42,7 +42,7 @@
   "clock": {
     "format": "  {:%a %d %b  |  %H:%M}",
     "tooltip": true,
-    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\\n<tt>{calendar}</tt>"
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>"
   },
 
   "cpu": {"interval": 5, "format": " {usage}%", "tooltip": true},
