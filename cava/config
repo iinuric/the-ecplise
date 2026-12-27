@@ -25,7 +25,10 @@ gradient_color_2 = '#a83240'
 gradient_color_3 = '#e07a80'
 
 [smoothing]
-noise_reduction =  vis
+integral = 77
+monstercat = 1
+waves = 0
+noise_reduction = 0.77
 
 [eq]
 1 = 1
