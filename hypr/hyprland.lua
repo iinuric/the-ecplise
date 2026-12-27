@@ -1,5 +1,5 @@
--- THE ECLIPSE — Hyprland 0.57.0 Lua keybindings and startup
--- Requires Hyprland 0.57.0 with the Lua configuration API.
+-- THE ECLIPSE — Hyprland 0.57.2 Lua keybindings and startup
+-- Requires Hyprland 0.57.2 with the Lua configuration API.
 -- Merge this file into your existing ~/.config/hypr/hyprland.lua.
 -- Do not replace your full monitor/theme configuration with this file.
 
@@ -95,6 +95,6 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 -- Kitty's tiled-window placement is not force-changed by this keybinding file.
 
 
--- Extra Hyprland 0.57.0 Lua-native shortcuts
+-- Extra Hyprland 0.57.2 Lua-native shortcuts
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
 hl.bind(mainMod .. " + TAB", hl.dsp.window.cycle_next(), { description = "Focus next window" })
