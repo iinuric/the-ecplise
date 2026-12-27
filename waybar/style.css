@@ -1,69 +1,69 @@
-/* THE ECLIPSE — original crimson Waybar theme */
+/* THE ECLIPSE — Waybar */
+@import "colors.css";
+
 * {
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
 }
 
-window#waybar {
-  background: transparent;
-  color: #e8e1e3;
-}
+window#waybar { background: transparent; color: @ash; }
 
 .modules-left, .modules-center, .modules-right {
-  background: rgba(20,18,22,0.96);
-  border: 1px solid #302027;
-  border-radius: 8px;
+  background: alpha(@obsidian, 0.97);
+  border: 1px solid @charcoal;
+  border-bottom-color: @crimson_dark;
+  border-radius: 6px;
   padding: 0 6px;
-  margin: 2px 2px;
 }
 
 #custom-identity {
-  color: #ff3658;
+  color: @crimson;
   font-weight: 700;
-  padding: 0 8px 0 4px;
-  margin-right: 2px;
-  border-right: 1px solid #54202d;
+  padding: 0 9px 0 4px;
+  border-right: 1px solid @crimson_dark;
 }
 
 #custom-sigil {
-  color: #ff3658;
-  font-family: "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
-  font-size: 16px;
-  padding: 0 7px 0 3px;
-  margin-right: 2px;
-  border-right: 1px solid #54202d;
+  color: @blood;
+  font-family: "DejaVu Sans Mono", "DejaVu Sans", monospace;
+  font-size: 15px;
+  min-width: 18px;
+  padding: 0 6px;
+  border-right: 1px solid @crimson_dark;
 }
+#custom-sigil.full, #custom-sigil.active { color: @crimson; }
 
+#workspaces { padding: 0 3px; }
+/* occupied */
 #workspaces button {
-  color: #8b7d82;
+  color: @ash;
   background: transparent;
-  border-radius: 5px;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+  text-shadow: none;
   padding: 0 7px;
-  margin: 2px 1px;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
-#workspaces button:hover { background: #2a171e; color: #fff; box-shadow: none; }
-#workspaces button.active { color: #fff; background: #a3132b; }
-#workspaces button.urgent { color: #fff; background: #d12643; }
+#workspaces button.empty { color: @muted; }
+#workspaces button.active { color: @ash; background: @crimson_dark; border-bottom-color: @crimson; }
+#workspaces button.urgent { color: @ash; background: @blood; }
+#workspaces button:hover { background: @crimson_dark; color: @ash; border-bottom-color: @blood; }
 
-#window { color: #bbaeb2; font-weight: 500; }
-#clock { color: #f0e8eb; border-left: 1px solid #6f1b2e; border-right: 1px solid #6f1b2e; padding: 0 10px; }
-#cpu, #memory { color: #c9aeb5; padding: 0 5px; }
-#network { color: #d8c4ca; padding: 0 5px; }
-#pulseaudio, #battery { color: #e8cbd2; padding: 0 5px; }
-#pulseaudio.muted { color: #8b7d82; }
-#battery.warning { color: #e0a34b; }
-#battery.critical { color: #ff526b; }
-#tray { padding: 0 5px; }
+#window { color: @muted; padding: 0 8px; }
+#clock { color: @ash; font-weight: 700; padding: 0 12px; }
 
-tooltip {
-  background: #141216;
-  color: #e8e1e3;
-  border: 1px solid #a3132b;
-  border-radius: 6px;
+#cpu, #memory, #temperature, #network, #pulseaudio, #battery, #tray {
+  color: @ash;
+  padding: 0 7px;
 }
-tooltip label { color: #e8e1e3; padding: 3px; }
+#network, #battery { border-left: 1px solid @crimson_dark; }
+#network.disconnected, #pulseaudio.muted { color: @muted; }
+#battery.warning, #temperature.critical { color: @crimson; }
+#battery.critical:not(.charging) { background: @blood; color: @ash; }
+
+tooltip { background: @obsidian; border: 1px solid @crimson_dark; border-radius: 6px; }
+tooltip label { color: @ash; padding: 3px; }

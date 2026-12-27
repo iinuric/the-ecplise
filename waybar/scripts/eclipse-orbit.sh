@@ -1,42 +1,43 @@
 #!/usr/bin/env bash
 # THE ECLIPSE — animated eclipse glyph for Waybar.
-# Frame speed responds gently to overall CPU activity.
+# Frame speed responds to overall CPU activity. Spawns no processes per frame.
 set -u
 
 frames=("◔" "◑" "◕" "●" "◕" "◑")
 index=0
+usage=0
+prev_total=0
+prev_idle=0
+next_sample=0
 
-read_cpu() {
-    awk '/^cpu / {
-        idle = $5 + $6
-        total = 0
-        for (i = 2; i <= NF; i++) total += $i
-        printf "%.0f %.0f\n", total, idle
-        exit
-    }' /proc/stat
+# A pipe nobody writes to: `read -t` on it is a fork-free sleep.
+exec {nap}<> <(:)
+
+sample_cpu() {
+    local -a f
+    local v total=0 idle dt di
+    read -r -a f < /proc/stat || return
+    for v in "${f[@]:1:8}"; do (( total += v )); done
+    (( idle = f[4] + f[5] ))
+    (( dt = total - prev_total, di = idle - prev_idle ))
+    (( dt > 0 )) && (( usage = 100 * (dt - di) / dt ))
+    prev_total=$total
+    prev_idle=$idle
 }
 
-read prev_total prev_idle < <(read_cpu)
-
+sample_cpu
 while :; do
-    read total idle < <(read_cpu)
-    dt=$((total - prev_total))
-    di=$((idle - prev_idle))
-    usage=0
-    if (( dt > 0 )); then
-        usage=$(( (100 * (dt - di)) / dt ))
+    if (( SECONDS >= next_sample )); then
+        sample_cpu
+        (( next_sample = SECONDS + 2 ))
     fi
 
     # Slow, calm orbit while idle; quicker pulse during activity.
-    if (( usage >= 35 )); then
-        delay="0.14"
-    else
-        delay="0.30"
-    fi
+    if (( usage >= 35 )); then delay=0.14; state=active; else delay=0.30; state=idle; fi
+    [[ ${frames[index]} == "●" ]] && state=full
 
-    printf '%s\n' "${frames[index]}"
-    index=$(( (index + 1) % ${#frames[@]} ))
-    prev_total=$total
-    prev_idle=$idle
-    sleep "$delay"
+    # Exit when Waybar closes the pipe.
+    printf '{"text":"%s","class":"%s"}\n' "${frames[index]}" "$state" || exit 0
+    (( index = (index + 1) % ${#frames[@]} ))
+    read -r -t "$delay" -u "$nap"
 done
