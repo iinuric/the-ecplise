@@ -20,6 +20,9 @@ Thank you for your patience, understanding, and interest in the project. I appre
 - Compact Waybar with Hyprland workspaces and system indicators
 - Original animated eclipse emblem in Waybar, with a calm idle pulse and faster activity pulse
 - Matching Kitty, Rofi and Hyprlock themes
+- Fuzzel launcher configuration as an alternative to Rofi
+- Crimson Cava terminal audio visualizer
+- Dark GTK 3/4 preferences and Fish shell colors
 - Lua theme layer for Hyprland 0.57+
 
 ## Components
@@ -29,7 +32,11 @@ Thank you for your patience, understanding, and interest in the project. I appre
 | `hypr/` | Hyprland Lua theme layer and keybindings |
 | `waybar/` | Status bar, CSS and animated emblem script |
 | `kitty/` | Terminal colors and settings |
-| `rofi/` | Application launcher theme |
+| `rofi/` | Existing application launcher theme |
+| `fuzzel/` | Alternative Wayland application launcher |
+| `cava/` | Crimson terminal audio visualizer |
+| `gtk-3.0/`, `gtk-4.0/` | GTK appearance preferences |
+| `fish/` | Fish shell colors and PATH setup |
 | `hyprlock/` | Lock screen theme |
 | `colors/` | Palette reference |
 
@@ -39,7 +46,8 @@ Thank you for your patience, understanding, and interest in the project. I appre
 - Waybar with the Hyprland workspace module
 - `swaybg` for wallpaper startup
 - Bash (for the animated Waybar emblem)
-- Kitty, Wofi, Dolphin, Rofi and Hyprlock
+- Kitty, Fish, Dolphin, Rofi, Fuzzel and Hyprlock
+- Cava, GTK 3 and GTK 4
 - `wpctl` (WirePlumber), `brightnessctl` and `playerctl` for the optional media keys
 - JetBrainsMono Nerd Font for the intended icons and typography
 - `pavucontrol` for the Waybar audio click action (optional)
@@ -47,6 +55,25 @@ Thank you for your patience, understanding, and interest in the project. I appre
 ## Installation
 
 Back up your existing configuration before copying anything. These files are component configs, not a one-click installer.
+
+Install the additional packages:
+
+```bash
+sudo pacman -S cava gtk3 gtk4 fish fuzzel
+```
+
+Copy the additional configurations:
+
+```bash
+mkdir -p ~/.config/{cava,fish,fuzzel,gtk-3.0,gtk-4.0}
+cp cava/config ~/.config/cava/config
+cp fish/config.fish ~/.config/fish/config.fish
+cp fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
+cp gtk-3.0/settings.ini ~/.config/gtk-3.0/settings.ini
+cp gtk-4.0/settings.ini ~/.config/gtk-4.0/settings.ini
+```
+
+The Fish file provides Eclipse colors and a user-local PATH entry. Merge it with any personal functions and settings instead of overwriting an existing personal config blindly. Cava uses PulseAudio-compatible input and ncurses terminal output. Rofi and Fuzzel are separate launcher choices; the existing Rofi setup remains available.
 
 - Copy `waybar/config.jsonc` and `waybar/style.css` to `~/.config/waybar/`.
 - Copy `waybar/scripts/eclipse-orbit.sh` to `~/.config/waybar/scripts/eclipse-orbit.sh`.
@@ -98,7 +125,7 @@ The custom `custom/sigil` module runs the Bash script above. It cycles through o
 
 ## Notes
 
-Some fonts, icons, modules and optional click actions depend on what is installed on your system. Review paths and application names before applying. The Hyprlock file uses a solid background and does not require a wallpaper asset.
+Some fonts, icons, modules and optional click actions depend on what is installed on your system. Review paths and application names before applying. GTK settings apply to GTK applications that respect them; libadwaita applications may require separate appearance controls. The Hyprlock file uses a solid background and does not require a wallpaper asset.
 
 ## Artwork and third-party assets
 
@@ -106,4 +133,4 @@ No third-party wallpaper artwork, screenshots, logos, fonts, icons, or other cop
 
 ## License
 
-The original configuration files in this repository are licensed under the MIT License; see [LICENSE](LICENSE). This licence does not cover Berserk-related material, third-party assets, or any other content owned by someone else.
+The original configuration files in this repository are licensed under the MIT License; see [LICENSE](LICENSE). This licence does not cover Berserk-related material, third-party assets, or any other content owned by their respective rights holders.
