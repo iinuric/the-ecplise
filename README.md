@@ -90,7 +90,7 @@ The Fish file provides Eclipse colors and a user-local PATH entry. Merge it with
 The Hyprland Lua file starts Waybar and swaybg from the Hyprland session-start hook, rather than from a terminal. By default, the wallpaper path is:
 
 ```text
-~/Pictures/wallpaper/berserk.jpeg
+~/Pictures/wallpaper/picture.jpeg
 ```
 
 Change `wallpaperPath` near the top of `hypr/hyprland.lua` to the location of your own image. If your main Hyprland config already starts Waybar or swaybg, remove one of the duplicate startup entries.
