@@ -12,11 +12,11 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("flatpak run com.brave.Browser"), { d
 
 -- WINDOW MANAGEMENT
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close focused window" })
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("hyprctl dispatch fullscreen"), { description = "Toggle fullscreen" })
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }), { description = "Toggle fullscreen" })
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Toggle pseudo tiling" })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Toggle split" })
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("hyprctl dispatch exit"), { description = "Exit Hyprland" })
+hl.bind(mainMod .. " + M", hl.dsp.exit(), { description = "Exit Hyprland" })
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
 
 -- FOCUS
